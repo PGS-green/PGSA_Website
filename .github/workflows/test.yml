@@ -14,8 +14,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Typecheck and build. The previous workflow also ran `npm test`, which
-      # belonged to the old root app removed in this change; the new frontend
-      # has no suite yet, so asserting one would just fail every push.
-      - run: npx tsc -b --noEmit
+      # The frontend is plain JSX now, so there is no `tsc -b` step to run and
+      # no test suite yet; the build is the check.
       - run: npm run build
