@@ -1,8 +1,7 @@
 import { useState } from "react";
-import axios from "axios";
 import { toast } from "sonner";
 import { ArrowRight } from "lucide-react";
-import { API, EMAIL, MAIN_PHONE, PROJECT_TYPES } from "../data";
+import { EMAIL, MAIN_PHONE, PROJECT_TYPES } from "../data";
 
 const EMPTY = {
   name: "",
@@ -12,66 +11,38 @@ const EMPTY = {
   location: "",
   budget: "",
   message: "",
-  website: "", // honeypot: people never see it, bots fill it in
 };
 
-/* Resolves only when the server confirms the email was accepted. A plain 200 is
-   not enough: a misrouted request can come back as the site's own HTML. */
-const send = async (payload) => {
-  const { data } = await axios.post(`${API}/leads`, payload);
-  if (data?.ok !== true) throw new Error("Enquiry was not confirmed");
-};
+/* The site has no backend: forms hand over to the visitor's own email app with
+   the message already written. They still have to press send there. */
+const mailto = (subject, lines) =>
+  `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n"))}`;
 
-const mailtoFor = (form, isProject) => {
-  const lines = [
-    ["Name", form.name],
-    ["Phone", form.phone],
-    ["Email", form.email],
-    ["Project type", form.project_type],
-    ["Location", form.location],
-    ["Budget", form.budget],
-    ["Message", form.message],
-  ]
-    .filter(([, v]) => v)
-    .map(([k, v]) => `${k}: ${v}`);
-  const subject = isProject ? "Project enquiry" : "Website enquiry";
-  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-};
+const enquiryLink = (form, isProject) =>
+  mailto(
+    `${isProject ? "Project enquiry" : "Website enquiry"}: ${form.name}`,
+    [
+      ["Name", form.name],
+      ["Phone", form.phone],
+      ["Email", form.email],
+      ["Project type", form.project_type],
+      ["Location", form.location],
+      ["Budget", form.budget],
+      ["Message", form.message],
+    ]
+      .filter(([, v]) => v)
+      .map(([k, v]) => `${k}: ${v}`)
+  );
 
 export const LeadForm = ({ kind = "contact", testId = "lead-form" }) => {
   const [form, setForm] = useState(EMPTY);
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
+  const [opened, setOpened] = useState(false);
   const isProject = kind === "project";
 
-  if (status === "sent") {
-    return (
-      <div data-testid={`${testId}-success`} role="status" className="py-10">
-        <p className="f-bodoni text-4xl">Thank you.</p>
-        <p className="mt-3 text-sm text-[var(--muted)]">
-          Your enquiry has been sent to our studio. We will call you back shortly.
-        </p>
-        <button
-          type="button"
-          data-testid={`${testId}-again`}
-          onClick={() => setStatus("idle")}
-          className="mt-4 min-h-[44px] text-sm underline underline-offset-4"
-        >
-          Send another enquiry
-        </button>
-      </div>
-    );
-  }
-
-  const submit = async (e) => {
+  const submit = (e) => {
     e.preventDefault();
-    setStatus("sending");
-    try {
-      await send({ ...form, kind });
-      setForm(EMPTY);
-      setStatus("sent");
-    } catch {
-      setStatus("failed");
-    }
+    window.location.href = enquiryLink(form, isProject);
+    setOpened(true);
   };
 
   const bind = (key, label) => ({
@@ -115,54 +86,44 @@ export const LeadForm = ({ kind = "contact", testId = "lead-form" }) => {
         {...bind("message", isProject ? "Tell us about your project" : "Your message")}
         className="field sm:col-span-2 resize-none"
       />
-      <input
-        {...bind("website", "Leave this empty")}
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        className="hidden"
-      />
-      {status === "failed" && (
-        <p data-testid={`${testId}-error`} role="alert" className="sm:col-span-2 text-sm leading-relaxed">
-          Your enquiry could not be sent. Please{" "}
-          <a className="underline underline-offset-4" href={mailtoFor(form, isProject)}>
-            email it to {EMAIL}
-          </a>{" "}
-          or call{" "}
-          <a className="underline underline-offset-4 whitespace-nowrap" href={`tel:${MAIN_PHONE.tel}`}>
-            {MAIN_PHONE.label}
-          </a>
-          .
-        </p>
-      )}
       <button
-        disabled={status === "sending"}
         data-testid={`${testId}-submit`}
-        className="group sm:col-span-2 justify-self-start mt-3 inline-flex items-center gap-3 bg-black text-white f-cafe uppercase tracking-[0.16em] text-xs px-7 py-4 rounded-full transition-[background-color,transform] duration-300 hover:-translate-y-0.5 disabled:opacity-60"
+        className="group sm:col-span-2 justify-self-start mt-3 inline-flex items-center gap-3 bg-black text-white f-cafe uppercase tracking-[0.16em] text-xs px-7 py-4 rounded-full transition-[background-color,transform] duration-300 hover:-translate-y-0.5"
       >
-        {status === "sending" ? "Sending…" : isProject ? "Start My Project" : "Send Enquiry"}
+        {isProject ? "Start My Project" : "Send Enquiry"}
         <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
       </button>
+      <p data-testid={`${testId}-note`} role="status" className="sm:col-span-2 text-sm leading-relaxed text-[var(--muted)]">
+        {opened ? (
+          <>
+            Your enquiry is ready in your email app. Please press send there. If it did not open,
+            write to{" "}
+            <a className="underline underline-offset-4" href={`mailto:${EMAIL}`}>
+              {EMAIL}
+            </a>{" "}
+            or call{" "}
+            <a className="underline underline-offset-4 whitespace-nowrap" href={`tel:${MAIN_PHONE.tel}`}>
+              {MAIN_PHONE.label}
+            </a>
+            .
+          </>
+        ) : (
+          "This opens your email app with your enquiry ready to send."
+        )}
+      </p>
     </form>
   );
 };
 
 export const Newsletter = () => {
   const [email, setEmail] = useState("");
-  const [busy, setBusy] = useState(false);
 
-  const submit = async (e) => {
+  const submit = (e) => {
     e.preventDefault();
-    setBusy(true);
-    try {
-      await send({ kind: "newsletter", email });
-      toast.success("Thank you for subscribing.");
-      setEmail("");
-    } catch {
-      toast.error(`We could not subscribe you. Please email ${EMAIL}.`);
-    } finally {
-      setBusy(false);
-    }
+    window.location.href = mailto("Newsletter subscription", [
+      `Please add ${email} to the PGSA newsletter.`,
+    ]);
+    toast("Please press send in your email app to subscribe.");
   };
 
   return (
@@ -183,11 +144,10 @@ export const Newsletter = () => {
           data-testid="newsletter-email"
         />
         <button
-          disabled={busy}
           data-testid="newsletter-submit"
           className="shrink-0 min-h-[44px] f-cafe uppercase text-xs tracking-[0.2em] border-b border-black"
         >
-          {busy ? "…" : "Subscribe"}
+          Subscribe
         </button>
       </form>
     </div>

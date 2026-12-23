@@ -33,13 +33,8 @@ The intro plays only on a fresh load of `/`.
 
 ## Enquiries
 
-Every form posts to `/api/leads` (`api/leads.js`, a Vercel function), which emails the
-enquiry to `admin@pgsgreen.in` through [Resend](https://resend.com). It needs
-`RESEND_API_KEY` and `LEADS_FROM`; see `.env.example`. Until both are set, the forms tell the
-visitor the enquiry was not sent and offer a pre-filled email and the studio phone number.
-
-The former backends (the Emergent preview API and the Supabase project) no longer respond, so
-the old `/admin` lead inbox has been removed.
+There is no backend. The forms open the visitor's email app with a message to
+`admin@pgsgreen.in` already written; the visitor presses send there.
 
 ## Content
 
@@ -52,4 +47,4 @@ supplied.
 
 ## Tests
 
-`npm test` covers the enquiry function, leftover placeholders and missing images.
+`npm test` covers leftover placeholders and missing images.

@@ -273,5 +273,3 @@ export const PROCESS_STEPS = [
 ];
 
 export const EASE = [0.22, 1, 0.36, 1];
-
-export const API = import.meta.env.VITE_API_BASE || "/api";

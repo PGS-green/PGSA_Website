@@ -4,9 +4,7 @@ import { test } from "node:test";
 
 const root = new URL("../", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8");
-// data.js uses import.meta.env, which only Vite defines.
-const source = read("src/data.js").replaceAll("import.meta.env.VITE_API_BASE", '""');
-const { TEAMS, WORKS } = await import(`data:text/javascript,${encodeURIComponent(source)}`);
+const { TEAMS, WORKS } = await import("../src/data.js");
 
 test("no square-bracket placeholders remain in the copy", () => {
   const files = readdirSync(new URL("src/", root), { recursive: true }).filter((f) => /\.jsx?$/.test(f));
