@@ -11,32 +11,54 @@ export const NAV = [
   { label: "Start a Project", to: "/start-a-project" },
 ];
 
-export const CONTACT = {
-  phone: "[Phone number]",
-  phoneTel: "",
-  whatsapp: "",
-  email: "[Email address]",
-  trichy: "[Trichy office address]",
-  chennai: "[Chennai office address]",
-  hours: "[Office hours]",
+/* From the practice's approved contact sheet (CONTACTS.pdf). */
+export const OFFICES = [
+  {
+    id: "trichy",
+    title: "Trichy Office",
+    role: "Main office",
+    address:
+      "No. 23, “The West”, 3rd Floor, Pudukkottai Main Road, TVS Tollgate, Opp. Kallukuzhi Road (CUB ATM), Trichy 620 020, Tamil Nadu, India",
+    phones: [
+      { label: "(0431) 231 2668", tel: "+914312312668" },
+      { label: "(0431) 231 3668", tel: "+914312313668" },
+    ],
+    map: "P.G. Sivakumaar & Associates, Pudukottai Main Road, Tiruchirappalli 620020",
+  },
+  {
+    id: "chennai",
+    title: "Chennai Office",
+    role: "Branch office",
+    address:
+      "No. 2, T2, 3rd Floor, Sivaji’s Maniram Apartment, Gandhi Mandapam Road, Kotturpuram, Chennai 600 085, Tamil Nadu, India",
+    phones: [{ label: "(044) 2447 4668", tel: "+914424474668" }],
+    map: "Greenviron P. G. Sivakumaar & Associates, Gandhi Mandapam Road, Kotturpuram, Chennai 600085",
+  },
+];
+
+export const EMAIL = "admin@pgsgreen.in";
+export const MAIN_PHONE = OFFICES[0].phones[0];
+
+export const FOUNDER = {
+  name: "Ar. P. G. Sivakumar",
+  quals: "B.Arch., M.T.P.",
+  title: "Principal Architect & Founder",
 };
 
-export const CALL_HREF = CONTACT.phoneTel ? `tel:${CONTACT.phoneTel}` : "/contact";
-
 export const QUOTE_LINES = [
-  "“ A good project should",
+  "“A good project should",
   "always respond to the",
   "client’s needs, work within",
   "their budget, and offer",
-  "lasting value”",
+  "lasting value.”",
 ];
 
 export const ABOUT_PARAS = [
-  "Architect P G Sivakumaar & associates is a very vibrant and dynamic architectural practice. We have a strong reputation in the field of architecture for the past 40 years, and our main purpose is to deliver high-quality, life-enhancing design that is genuinely sustainable.",
-  "As Tamil Nadu's leading architects, we design with energy and commitment that changes lives for the better by creating good places and spaces for the users. These spaces will have a positive impact on the people who use them.",
-  "We work for a wide range of clients, including commercial companies, educational bodies, healthcare, community groups, private entities, and individuals. We are very much approachable, responsive, and professional in our service, irrespective of the nature or scale of the project.",
-  "Over the past 40 years, we have designed over 1000 buildings, and we work throughout Tamil Nadu and other states like Andhra Pradesh, Karnataka, from our main office in Tiruchirappalli and branch offices at Chennai, for a broad range of clients, on architectural projects ranging in scale from 1.5 million to +200 million.",
-  "The majority of our work has been residential, healthcare, commercial and education institutions projects.",
+  "P. G. Sivakumaar & Associates is a vibrant and dynamic architectural practice. We have built a strong reputation in architecture over the past 40 years, and our main purpose is to deliver high-quality, life-enhancing design that is genuinely sustainable.",
+  "As leading architects in Tamil Nadu, we design with energy and commitment, creating good places and spaces that have a positive impact on the people who use them.",
+  "We work for a wide range of clients, including commercial companies, educational bodies, healthcare providers, community groups, private entities and individuals. We are approachable, responsive and professional, whatever the nature or scale of the project.",
+  "Over the past 40 years, we have designed more than 1,000 buildings. From our main office in Tiruchirappalli and our branch office in Chennai, we work throughout Tamil Nadu and in other states, including Andhra Pradesh and Karnataka, on projects ranging in scale from 1.5 million to over 200 million square feet.",
+  "The majority of our work is in residential, healthcare, commercial and educational projects.",
 ];
 
 export const SERVICES = [
@@ -63,29 +85,118 @@ export const SERVICES = [
 ];
 
 export const STATS = [
-  { v: "40", s: "years of practice" },
-  { v: "1000+", s: "buildings designed" },
+  { v: "40+", s: "years of practice" },
+  { v: "1,000+", s: "buildings designed" },
   { v: "1984", s: "established" },
 ];
 
-export const TESTIMONIALS = [
-  { q: "[Client testimonial to be provided by the firm]", a: "[Client name]", r: "[Project, City]" },
-  { q: "[Client testimonial to be provided by the firm]", a: "[Client name]", r: "[Project, City]" },
-  { q: "[Client testimonial to be provided by the firm]", a: "[Client name]", r: "[Project, City]" },
-];
-
+/* Facts come from the text files the practice supplied with each project folder.
+   Projects without a supplied file (Akshayam, Inbanesan) carry no invented details. */
 export const WORKS = [
-  { img: "work-akshayam.jpg", t: "Mr. Madhavan, Residential Apartment", c: "Trichy", k: "Residential" },
-  { img: "work-saikarthick.jpg", t: "Hotel Akshayam", c: "Kumbakonam", k: "Hospitality" },
-  { img: "work-thambura.jpg", t: "Hotel Sai Karthick", c: "Trichy", k: "Hospitality" },
-  { img: "work-sringeri.jpg", t: "Hotel Thambura", c: "Trichy", k: "Hospitality" },
   {
-    img: "work-inbanesan.jpg",
-    t: "Sringeri Sharada Equitas Cancer Specialty Hospital",
+    id: "madhavan-apartments",
+    images: 7,
+    t: "Madhavan Apartments",
+    c: "Trichy",
+    k: "Residential",
+    d: "An apartment building in exposed wire-cut brick and Porotherm blocks, shaped by sustainable design.",
+    facts: [
+      ["Location", "Mudukkupatti, TVS Tollgate, Trichy"],
+      ["Type", "Apartment building"],
+      ["Floors", "Stilt + 2 floors"],
+      ["Built-up area", "6,500 sq. ft."],
+      ["Status", "Completed in 2018"],
+    ],
+  },
+  {
+    id: "hotel-akshayam",
+    images: 5,
+    render: true,
+    t: "Hotel Akshayam",
+    c: "Kumbakonam",
+    k: "Hospitality",
+    d: "A highway restaurant designed for Kumbakonam, from the street frontage to the dining interiors.",
+    facts: [
+      ["Location", "Kumbakonam"],
+      ["Type", "Highway restaurant"],
+    ],
+  },
+  {
+    id: "hotel-sai-karthik",
+    images: 4,
+    render: true,
+    t: "Hotel Sai Karthik",
+    c: "Trichy",
+    k: "Hospitality",
+    d: "A motel and restaurant on the Trichy–Thanjavur highway, planned with provision for 40 guest rooms in a future phase.",
+    facts: [
+      ["Location", "Thiruverumbur, Trichy–Thanjavur Highway, Trichy"],
+      ["Type", "Motel and restaurant"],
+      ["Floors", "Ground + 1 floor"],
+      ["Built-up area", "5,000 sq. ft."],
+      ["Status", "Completed in 2025"],
+    ],
+  },
+  {
+    id: "hotel-thambura",
+    images: 5,
+    render: true,
+    t: "Hotel Thambura",
+    c: "Trichy",
+    k: "Hospitality",
+    d: "A motel and restaurant on the Trichy–Thanjavur bypass, with 84 + 88 seats, parking for 150 cars and a children’s recreation area.",
+    facts: [
+      ["Location", "Trichy–Thanjavur Bypass, Trichy"],
+      ["Type", "Motel and restaurant"],
+      ["Floors", "Ground + 1 floor"],
+      ["Built-up area", "18,000 sq. ft."],
+      ["Status", "Completed in 2024"],
+    ],
+  },
+  {
+    id: "sringeri-hospital",
+    images: 6,
+    render: true,
+    t: "Sringeri Sharada Equitas Cancer Speciality Hospital",
     c: "Chennai",
     k: "Healthcare",
+    d: "A 100-bed cancer speciality hospital with an integrated automated car parking system.",
+    facts: [
+      ["Location", "Gowrivakkam, Chennai"],
+      ["Type", "Cancer speciality hospital"],
+      ["Floors", "Basement + ground + 6 floors"],
+      ["Built-up area", "45,000 sq. ft."],
+      ["Status", "Completed in 2021"],
+    ],
   },
-  { img: "work-madhavan.jpg", t: "Dr Inbanesan Residence", c: "Thiruvannamalai", k: "Residential" },
+  {
+    id: "inbanesan-residence",
+    images: 1,
+    t: "Dr. Inbanesan Residence",
+    c: "Thiruvannamalai",
+    k: "Residential",
+    d: "A private residence in Thiruvannamalai.",
+    facts: [
+      ["Location", "Thiruvannamalai"],
+      ["Type", "Private residence"],
+    ],
+  },
+  {
+    id: "manivannan-hall",
+    images: 2,
+    render: true,
+    t: "Manivannan Marriage Hall",
+    c: "Pudukkottai",
+    k: "Banquet Hall",
+    d: "A single-storey banquet hall seating 500, with dining for 250, a separate VIP dining area and planned parking.",
+    facts: [
+      ["Location", "Pudukkottai"],
+      ["Type", "Banquet hall"],
+      ["Floors", "Ground floor only"],
+      ["Built-up area", "30,000 sq. ft., including the open dais"],
+      ["Status", "Completed in 2025"],
+    ],
+  },
 ];
 
 export const PRESS = [
@@ -97,39 +208,51 @@ export const PRESS = [
   {
     y: "2015",
     t: "AA Project Exhibition & London Design Week",
-    d: "Ar. P.S. Ganesh's dissertation on affordable housing design exhibited in London.",
-  },
-  {
-    y: "[Year]",
-    t: "[Further press feature]",
-    d: "[Publication details to be provided by the firm]",
+    d: "Ar. P. S. Ganesh’s dissertation on affordable housing design exhibited in London.",
   },
 ];
 
-/* Trichy studio portraits, from the practice's own black-and-white set.
-   Number 12 is missing from the archive. Ar. P.G. Sivakumar (01) is on /people. */
-export const TEAM = [
-  { img: "02-ar-manickaraj.jpg", n: "Ar. Manickaraj", r: "Architect", o: "Trichy" },
-  { img: "03-salome.jpg", n: "Salome", r: "Studio team", o: "Trichy" },
-  { img: "04-er-hemant-kumar.jpg", n: "Er. Hemant Kumar", r: "Engineer", o: "Trichy" },
-  { img: "05-er-sivabalaji.jpg", n: "Er. Sivabalaji", r: "Engineer", o: "Trichy" },
-  { img: "06-ar-mohamed-ameen.jpg", n: "Ar. Mohamed Ameen", r: "Architect", o: "Trichy" },
-  { img: "07-ar-mohamed-anas.jpg", n: "Ar. Mohamed Anas", r: "Architect", o: "Trichy" },
-  { img: "08-ar-janani.jpg", n: "Ar. Janani", r: "Architect", o: "Trichy" },
-  { img: "09-saranya-admin.jpg", n: "Saranya", r: "Administration", o: "Trichy" },
-  { img: "10-ar-rufus.jpg", n: "Ar. Rufus", r: "Architect", o: "Trichy" },
-  { img: "11-er-nihal.jpg", n: "Er. Nihal", r: "Engineer", o: "Trichy" },
-  { img: "13-ar-sivalingam.jpg", n: "Ar. Sivalingam", r: "Architect", o: "Trichy" },
-  { img: "14-ar-maaran.jpg", n: "Ar. Maaran", r: "Architect", o: "Trichy" },
-  { img: "15-er-jerry-william-peter.jpg", n: "Er. Jerry William Peter", r: "Engineer", o: "Trichy" },
-  { img: "16-poonusamy-accountant.jpg", n: "Poonusamy", r: "Accounts", o: "Trichy" },
-  { img: "17-er-thirumurugan.jpg", n: "Er. Thirumurugan", r: "Engineer", o: "Trichy" },
-  { img: "18-er-raju-kannan.jpg", n: "Er. Raju Kannan", r: "Engineer", o: "Trichy" },
-  { img: "19-er-ravikumar.jpg", n: "Er. Ravikumar", r: "Engineer", o: "Trichy" },
-  { img: "20-er-arunkumar.jpg", n: "Er. Arunkumar", r: "Engineer", o: "Trichy" },
-  { img: "21-er-hari-rithik.jpg", n: "Er. Hari Rithik", r: "Engineer", o: "Trichy" },
-  { img: "22-raja-office-assistant.jpg", n: "Raja", r: "Office assistant", o: "Trichy" },
-  { img: "23-maari-office-assistant.jpg", n: "Maari", r: "Office assistant", o: "Trichy" },
+/* The practice's own black-and-white portraits, one set per office.
+   Trichy number 12 is missing from the archive; the founder (01) is on /people. */
+export const TEAMS = [
+  {
+    office: "Chennai",
+    members: [
+      { img: "chennai/01-ar-dinesh.jpg", n: "Ar. Dinesh", r: "Architect" },
+      { img: "chennai/02-keerthika.jpg", n: "Keerthika", r: "Studio Team" },
+      { img: "chennai/03-ar-stephen-ezhil.jpg", n: "Ar. Stephen Ezhil", r: "Architect" },
+      { img: "chennai/04-ar-margret-joyce.jpg", n: "Ar. Margret Joyce", r: "Architect" },
+      { img: "chennai/05-er-krishna-kumar.jpg", n: "Er. Krishna Kumar", r: "Engineer" },
+      { img: "chennai/06-er-venkatesh.jpg", n: "Er. Venkatesh", r: "Engineer" },
+      { img: "chennai/07-er-suresh.jpg", n: "Er. Suresh", r: "Engineer" },
+    ],
+  },
+  {
+    office: "Trichy",
+    members: [
+      { img: "02-ar-manickaraj.jpg", n: "Ar. Manickaraj", r: "Architect" },
+      { img: "03-salome.jpg", n: "Salome", r: "Studio Team" },
+      { img: "04-er-hemant-kumar.jpg", n: "Er. Hemant Kumar", r: "Structural Engineer" },
+      { img: "05-er-sivabalaji.jpg", n: "Er. Sivabalaji", r: "Engineer" },
+      { img: "06-ar-mohamed-ameen.jpg", n: "Ar. Mohamed Ameen", r: "Architect" },
+      { img: "07-ar-mohamed-anas.jpg", n: "Ar. Mohamed Anas", r: "Architect" },
+      { img: "08-ar-janani.jpg", n: "Ar. Janani", r: "Architect" },
+      { img: "09-saranya-admin.jpg", n: "Saranya", r: "Administration" },
+      { img: "10-ar-rufus.jpg", n: "Ar. Rufus", r: "Architect" },
+      { img: "11-er-nihal.jpg", n: "Er. Nihal", r: "Engineer" },
+      { img: "13-ar-sivalingam.jpg", n: "Ar. Sivalingam", r: "Architect" },
+      { img: "14-ar-maaran.jpg", n: "Ar. Maaran", r: "Architect" },
+      { img: "15-er-jerry-william-peter.jpg", n: "Er. Jerry William Peter", r: "Engineer" },
+      { img: "16-poonusamy-accountant.jpg", n: "Poonusamy", r: "Accounts" },
+      { img: "17-er-thirumurugan.jpg", n: "Er. Thirumurugan", r: "Engineer" },
+      { img: "18-er-raju-kannan.jpg", n: "Er. Raju Kannan", r: "Engineer" },
+      { img: "19-er-ravikumar.jpg", n: "Er. Ravikumar", r: "Engineer" },
+      { img: "20-er-arunkumar.jpg", n: "Er. Arunkumar", r: "Engineer" },
+      { img: "21-er-hari-rithik.jpg", n: "Er. Hari Rithik", r: "Engineer" },
+      { img: "22-raja-office-assistant.jpg", n: "Raja", r: "Office Assistant" },
+      { img: "23-maari-office-assistant.jpg", n: "Maari", r: "Office Assistant" },
+    ],
+  },
 ];
 
 export const PROJECT_TYPES = [
@@ -145,12 +268,10 @@ export const PROJECT_TYPES = [
 export const PROCESS_STEPS = [
   "Share your brief",
   "We call you back",
-  "Site visit & concept",
+  "Site visit and concept",
   "Design to completion",
 ];
 
 export const EASE = [0.22, 1, 0.36, 1];
 
-export const API =
-  import.meta.env.VITE_API_BASE ||
-  "https://pgs-architecture--3jq4fgw9.preview.emergentagent.com/api";
+export const API = import.meta.env.VITE_API_BASE || "/api";

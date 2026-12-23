@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import { Toaster } from "sonner";
 import Lenis from "lenis";
 
@@ -13,16 +13,13 @@ import Press from "./pages/Press";
 import Works from "./pages/Works";
 import Contact from "./pages/Contact";
 import StartProject from "./pages/StartProject";
-import Admin from "./pages/Admin";
-
-let lenis = null;
+import { scrollToTop, setLenis } from "./lib/scroll";
 
 const AnimatedRoutes = () => {
   const location = useLocation();
 
   useEffect(() => {
-    if (lenis) lenis.scrollTo(0, { immediate: true });
-    else window.scrollTo(0, 0);
+    scrollToTop();
   }, [location.pathname]);
 
   return (
@@ -42,7 +39,6 @@ const AnimatedRoutes = () => {
         <Route path="/our-works" element={<Works />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/start-a-project" element={<StartProject />} />
-        <Route path="/admin" element={<Admin />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </motion.div>
@@ -55,7 +51,8 @@ export default function App() {
 
   useEffect(() => {
     let raf;
-    lenis = new Lenis({ lerp: 0.09 });
+    const lenis = new Lenis({ lerp: 0.09 });
+    setLenis(lenis);
     const loop = (time) => {
       lenis.raf(time);
       raf = requestAnimationFrame(loop);
@@ -64,13 +61,15 @@ export default function App() {
     return () => {
       cancelAnimationFrame(raf);
       lenis.destroy();
-      lenis = null;
+      setLenis(null);
     };
   }, []);
 
   return (
     <BrowserRouter>
-      {introDone ? <AnimatedRoutes /> : <Intro onFinish={finish} />}
+      <MotionConfig reducedMotion="user">
+        {introDone ? <AnimatedRoutes /> : <Intro onFinish={finish} />}
+      </MotionConfig>
       <Toaster position="bottom-right" />
     </BrowserRouter>
   );

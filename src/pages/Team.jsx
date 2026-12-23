@@ -1,7 +1,23 @@
-import { motion } from "framer-motion";
-import { asset, TEAM } from "../data";
+import { asset, TEAMS } from "../data";
 import { Page } from "../components/Layout";
-import { SplitLines } from "../components/motion";
+import { Reveal, SplitLines } from "../components/motion";
+
+const Member = ({ img, n, r }) => (
+  <li className="group text-center">
+    <div className="overflow-hidden bg-[#eaeaea] transition-transform duration-500 group-hover:-translate-y-1.5">
+      <img
+        src={asset(`team/${img}`)}
+        alt={n}
+        loading="lazy"
+        width="640"
+        height="853"
+        className="w-full h-auto aspect-[3/4] object-cover object-top grayscale transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+      />
+    </div>
+    <p className="mt-2.5 f-cafe text-sm leading-tight">{n}</p>
+    <p className="mt-0.5 f-cafe text-xs text-[var(--muted)]">{r}</p>
+  </li>
+);
 
 export default function Team() {
   return (
@@ -11,37 +27,30 @@ export default function Team() {
           <SplitLines lines={["Team"]} delay={0.15} />
         </h1>
         <p className="mt-3 text-sm text-[var(--muted)] max-w-lg">
-          Architects, interior designers, engineers and site staff across our Trichy and Chennai
-          studios.
+          The architects, engineers and studio staff in our Chennai and Trichy offices.
         </p>
-        <div
-          data-testid="team-grid"
-          className="mt-10 grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-7 gap-x-6 gap-y-8 lg:gap-x-8"
-        >
-          {TEAM.map((m, i) => (
-            <motion.div
-              key={m.img}
-              data-testid={`team-member-${i}`}
-              className="group text-center"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 + 0.03 * i, duration: 0.6 }}
-            >
-              <div className="overflow-hidden bg-[#eaeaea] transition-transform duration-500 group-hover:-translate-y-1.5">
-                <img
-                  src={asset(`team/${m.img}`)}
-                  alt={m.n}
-                  loading="lazy"
-                  className="w-full aspect-[3/4] object-cover object-top grayscale transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
-                />
-              </div>
-              <p className="mt-2 f-cafe text-[12px] leading-tight">{m.n}</p>
-              <p className="f-cafe text-[11px] text-[var(--muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                {m.r}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+        {TEAMS.map(({ office, members }) => (
+          <section
+            key={office}
+            aria-labelledby={`team-${office}`}
+            data-testid={`team-${office.toLowerCase()}`}
+            className="mt-12 lg:mt-16"
+          >
+            <Reveal>
+              <h2
+                id={`team-${office}`}
+                className="f-bodoni text-3xl lg:text-4xl border-t border-black/20 pt-5"
+              >
+                {office} Office
+              </h2>
+              <ul className="mt-7 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-x-5 gap-y-8 lg:gap-x-8">
+                {members.map((m) => (
+                  <Member key={m.img} {...m} />
+                ))}
+              </ul>
+            </Reveal>
+          </section>
+        ))}
       </section>
     </Page>
   );

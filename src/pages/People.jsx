@@ -1,6 +1,6 @@
 import { Navigate, NavLink, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { asset } from "../data";
+import { asset, FOUNDER } from "../data";
 import { Page } from "../components/Layout";
 import { FadeIn, SplitLines } from "../components/motion";
 
@@ -16,7 +16,7 @@ const Tabs = () => (
         end
         data-testid={`people-tab-${label.toLowerCase().replace(" ", "-")}`}
         className={({ isActive }) =>
-          "f-cafe uppercase text-[11px] tracking-[0.08em] px-4 py-[6px] rounded-[3px] shadow-[2px_2px_3px_rgba(0,0,0,.3)] transition-colors duration-300 " +
+          "f-cafe uppercase text-[11px] tracking-[0.08em] px-4 min-h-[44px] lg:min-h-0 lg:py-[6px] inline-flex items-center rounded-[3px] shadow-[2px_2px_3px_rgba(0,0,0,.3)] transition-colors duration-300 " +
           (isActive ? "bg-[var(--pill-active)] text-white" : "bg-black text-white hover:bg-[#2b2b2b]")
         }
       >
@@ -34,7 +34,7 @@ const Founder = () => (
     <div className="relative lg:-mt-[90px] overflow-hidden h-[420px] sm:h-[560px] lg:h-auto bg-black">
       <motion.img
         src={asset("founder.jpg")}
-        alt="Ar. P.G. Sivakumar, Principal Architect and Founder"
+        alt={`${FOUNDER.name}, ${FOUNDER.title}`}
         initial={{ scale: 1.12, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
@@ -47,30 +47,28 @@ const Founder = () => (
         <SplitLines
           lines={[
             <>
-              Ar&nbsp; P.G.Sivakumar{" "}
-              <span className="font-normal italic text-sm">B.Arch.,M.T.P.,</span>
+              {FOUNDER.name}{" "}
+              <span className="font-normal italic text-sm">{FOUNDER.quals}</span>
             </>,
           ]}
           delay={0.4}
         />
       </h1>
-      <FadeIn delay={0.6} className="mt-5 font-bold text-sm uppercase">
-        Principal Architect,
-        <br />
-        <span className="normal-case">Founder</span>
+      <FadeIn delay={0.6} className="mt-2 font-bold text-sm">
+        {FOUNDER.title}
       </FadeIn>
-      <FadeIn delay={0.8} className="mt-8 space-y-4 text-[15px] leading-[1.6] text-black/85 indent-10">
+      <FadeIn delay={0.8} className="mt-8 space-y-4 text-[15px] leading-[1.6] text-black/85 sm:indent-10">
         <p>
-          He completed his architectural studies at School of Architecture and planning, Chennai and
-          obtained Master in town planning from the same institution and got a Gold medal in both the
-          degrees.
+          He completed his architectural studies at the School of Architecture and Planning,
+          Chennai, and obtained his Master&rsquo;s in Town Planning from the same institution,
+          winning a gold medal in both degrees.
         </p>
         <p>
-          By DECEMBER 1984 he established his firm &ldquo;P. G. Sivakumaar &amp; Associates&rdquo;.
-          His initial practices were more into alternative techniques and more of site visits. Over
-          the past three decades the practices have pioneered cost effective, climate responsive,
-          sustainable over wide range of projects. Later by 1987 branch office at Thanjavur was
-          started and by 1992 branch office at Chennai was started.
+          In December 1984 he established his firm, P. G. Sivakumaar &amp; Associates. His early
+          practice focused on alternative techniques and frequent site visits. In the decades
+          since, the practice has pioneered cost-effective, climate-responsive and sustainable
+          design over a wide range of projects. A branch office opened in Thanjavur in 1987,
+          followed by one in Chennai in 1992.
         </p>
       </FadeIn>
     </div>
@@ -86,8 +84,8 @@ const Person = ({ img, name, quals, role, paras, delay }) => (
       <h2 className="text-lg">
         <b>{name}</b> <span className="italic text-xs">{quals}</span>
       </h2>
-      <p className="text-xs font-bold uppercase mt-1">{role}</p>
-      <div className="mt-4 space-y-3 text-[13px] leading-[1.6] text-black/85 indent-8">
+      <p className="text-sm font-bold mt-1">{role}</p>
+      <div className="mt-4 space-y-3 text-[15px] lg:text-sm leading-[1.6] text-black/85 sm:indent-8">
         {paras.map((p, i) => (
           <p key={i}>{p}</p>
         ))}
@@ -108,26 +106,26 @@ const KeyPeople = () => (
       <Person
         delay={0.2}
         img="ganesh.jpg"
-        name="Ar P.S.Ganesh"
-        quals="B.Arch.,M.Arch.,(AA,London)"
-        role="Project Architect, P.G.Sivakumaar and Associates, Chennai."
+        name="Ar. P. S. Ganesh"
+        quals="B.Arch., M.Arch. (AA, London)"
+        role="Project Architect, P. G. Sivakumaar & Associates, Chennai"
         paras={[
-          "Graduated from R.V School of Architecture (JUNE 2010), Bangalore. He did his 6-month internship at a renowned firm called JAISIM FOUNTAINHEAD, Bangalore. Soon after graduation, he worked for 3 years with the most celebrated practitioner, Ar. Sanjay Mohe - MINDSPACE ARCHITECTS, Bangalore. Where he was involved with various prestigious projects, which includes, Renovation building in the HUL (Hindustan Unilever) campus, CARE campus Trichy, Aurigene training center, and several other notable projects.",
-          "Later, he did his master’s in Sustainable Environmental design from the Architectural Association school of Architecture in LONDON (MAY 2015). Where he did a dissertation on “Affordable housing design” and was displayed at AA PROJECT EXHIBITION 2015 and LONDON DESIGN WEEK.",
-          "He joined P.G.Sivakumaar & Associates and maintains an active role in the development throughout the design phases. One of his projects got published in Architectural Footprints Vol. 01, 2015, initiated by the Indian Institute of Architects Tamil Nadu Chapter.",
-          "Later, he initiated “GREENVIRON”, a sustainable design division of P.G.Sivakumaar & Associates. He is currently involved in several projects incorporating sustainable techniques.",
+          "Ganesh graduated from the R.V. School of Architecture, Bangalore, in June 2010, after a six-month internship at the renowned firm Jaisim Fountainhead, Bangalore. He then worked for three years with the celebrated practitioner Ar. Sanjay Mohe at Mindspace Architects, Bangalore, on prestigious projects including a renovation on the Hindustan Unilever (HUL) campus, the CARE campus in Trichy and the Aurigene training centre.",
+          "He completed his master’s in Sustainable Environmental Design at the Architectural Association School of Architecture, London, in May 2015. His dissertation on affordable housing design was displayed at the AA Project Exhibition 2015 and London Design Week.",
+          "He then joined P. G. Sivakumaar & Associates, where he plays an active role throughout the design phases. One of his projects was published in Architectural Footprints Vol. 01 (2015), initiated by the Indian Institute of Architects, Tamil Nadu Chapter.",
+          "He later initiated Greenviron, the practice’s sustainable design division, and is currently involved in several projects incorporating sustainable techniques.",
         ]}
       />
       <Person
         delay={0.45}
         img="varshini.jpg"
-        name="Ar Varshini Thondaiman.,"
-        quals="B.Arch., (NIT Trichy)"
-        role="Interior Designer/ Architect GREENVIRON ARCHITECTS/STUDIO TWELVE 34 , CHENNAI."
+        name="Ar. Varshini Thondaiman"
+        quals="B.Arch. (NIT Trichy)"
+        role="Interior Designer & Architect, Greenviron Architects / Studio Twelve 34, Chennai"
         paras={[
           "Varshini is an integral part of the design team, bringing a refined design sensibility and a strong academic foundation to the practice.",
           "She holds a Bachelor of Architecture from the National Institute of Technology, Tiruchirappalli, graduating with distinction, and was awarded the Joseph Fernando Award for excellence in vernacular architecture.",
-          "Her professional experience spans across reputed architectural firms in Chennai, where she has been involved in design development, working drawings, and project coordination.",
+          "Her professional experience spans reputed architectural firms in Chennai, where she has been involved in design development, working drawings, and project coordination.",
         ]}
       />
     </div>

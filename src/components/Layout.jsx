@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
-import { asset, CALL_HREF, CONTACT, NAV } from "../data";
+import { ArrowUpRight, Menu, Phone } from "lucide-react";
+import { asset, EMAIL, MAIN_PHONE, NAV, OFFICES } from "../data";
+import MobileMenu from "./MobileMenu";
 
 const slug = (s) => s.toLowerCase().replace(/\s+/g, "-");
 const isActive = (to, path) => (to === "/" ? path === "/" : path.startsWith(to));
@@ -24,7 +24,7 @@ const NavPill = ({ item, path }) => {
 };
 
 export const Logo = ({ light }) => (
-  <Link to="/" data-testid="header-logo-link" className="block shrink-0">
+  <Link to="/" data-testid="header-logo-link" className="flex items-center min-h-[44px] shrink-0">
     <img
       src={asset(light ? "logo-light.png" : "logo-dark.png")}
       alt="PGSA — P. G. Sivakumaar & Associates"
@@ -36,6 +36,7 @@ export const Logo = ({ light }) => (
 export const Header = ({ lightLogo }) => {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
 
   return (
     <header className="relative z-40 flex items-start justify-between px-5 sm:px-8 lg:px-10 pt-5 lg:pt-6">
@@ -55,57 +56,14 @@ export const Header = ({ lightLogo }) => {
       <button
         data-testid="mobile-menu-toggle"
         aria-label="Open menu"
+        aria-expanded={open}
         onClick={() => setOpen(true)}
-        className="lg:hidden bg-black text-white p-2.5 rounded-[3px]"
+        className="lg:hidden bg-black text-white w-11 h-11 grid place-items-center rounded-[3px]"
       >
         <Menu size={20} />
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            data-testid="mobile-menu"
-            className="fixed inset-0 z-50 bg-black text-white flex flex-col px-6 pt-6 pb-10"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <div className="flex justify-between items-center">
-              <img src={asset("logo-light.png")} alt="PGSA" className="h-9" />
-              <button
-                data-testid="mobile-menu-close"
-                aria-label="Close menu"
-                onClick={() => setOpen(false)}
-                className="p-2"
-              >
-                <X />
-              </button>
-            </div>
-            <div className="mt-12 flex flex-col gap-3">
-              {NAV.map((item, i) => (
-                <motion.div
-                  key={item.to}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 * i }}
-                >
-                  <NavLink
-                    to={item.to}
-                    onClick={() => setOpen(false)}
-                    data-testid={`mobile-nav-${slug(item.label)}`}
-                    className={
-                      "f-bodoni text-4xl " +
-                      (isActive(item.to, pathname) ? "text-[var(--pill-active)]" : "text-white")
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <MobileMenu open={open} onClose={close} />
     </header>
   );
 };
@@ -124,7 +82,8 @@ export const CTAs = ({ dark = true, className = "" }) => (
       <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:rotate-45" />
     </Link>
     <a
-      href={CALL_HREF}
+      href={`tel:${MAIN_PHONE.tel}`}
+      aria-label={`Call the studio on ${MAIN_PHONE.label}`}
       data-testid="cta-call"
       className={
         "inline-flex items-center gap-2 f-cafe uppercase tracking-[0.14em] text-xs px-6 py-3.5 rounded-full border transition-[background-color,color] duration-300 " +
@@ -133,7 +92,7 @@ export const CTAs = ({ dark = true, className = "" }) => (
           : "border-white text-white hover:bg-white hover:text-black")
       }
     >
-      <Phone size={14} /> Call {CONTACT.phoneTel ? CONTACT.phone : "the Studio"}
+      <Phone size={14} /> Call the Studio
     </a>
   </div>
 );
@@ -154,7 +113,26 @@ export const Footer = () => (
       </div>
       <CTAs dark={false} />
     </div>
-    <div className="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row justify-between gap-3 text-xs text-zinc-400 f-cafe tracking-wide">
+    <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-8 text-sm text-zinc-300">
+      {OFFICES.map((o) => (
+        <div key={o.id}>
+          <p className="f-cafe uppercase tracking-[0.2em] text-xs text-zinc-400">{o.title}</p>
+          <p className="mt-2 leading-relaxed max-w-xs">{o.address}</p>
+          {o.phones.map((p) => (
+            <a key={p.tel} href={`tel:${p.tel}`} className="flex items-center w-fit min-h-[44px] sm:min-h-[36px] hover:underline">
+              {p.label}
+            </a>
+          ))}
+        </div>
+      ))}
+      <div>
+        <p className="f-cafe uppercase tracking-[0.2em] text-xs text-zinc-400">Email</p>
+        <a href={`mailto:${EMAIL}`} className="flex items-center w-fit min-h-[44px] sm:min-h-[36px] hover:underline">
+          {EMAIL}
+        </a>
+      </div>
+    </div>
+    <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row justify-between gap-3 text-xs text-zinc-400 f-cafe tracking-wide">
       <span>&copy; 2026 P. G. Sivakumaar &amp; Associates. Architecture | Interior Design.</span>
       <span>Tiruchirappalli &middot; Chennai</span>
     </div>

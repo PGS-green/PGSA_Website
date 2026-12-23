@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { asset, QUOTE_LINES } from "../data";
+import { asset, FOUNDER, QUOTE_LINES } from "../data";
 import { SplitLines } from "./motion";
 
 const Opening = ({ onNext }) => (
@@ -73,7 +73,7 @@ const Quote = ({ onDone }) => {
     >
       <motion.img
         src={asset("quote-portrait.webp")}
-        alt="Ar. P G Sivakumar"
+        alt={FOUNDER.name}
         className="absolute bottom-0 left-0 h-[62%] sm:h-[92%] w-auto max-w-none"
         initial={{ opacity: 0, x: -40 }}
         animate={{ opacity: 1, x: 0 }}
@@ -92,7 +92,7 @@ const Quote = ({ onDone }) => {
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 2.4 }}
         >
-          - Ar. P G Sivakumar
+          &ndash; {FOUNDER.name}
         </motion.p>
       </div>
     </motion.div>

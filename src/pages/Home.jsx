@@ -19,8 +19,8 @@ export const WhatWeDo = () => (
       </p>
     </div>
     <p className="text-sm leading-relaxed text-[var(--muted)] lg:pt-6">
-      Architecture, interiors, and planning for clients across Tamil Nadu. Buildings designed around
-      how people actually use them, detailed to be built, and made to last.
+      Architecture, interiors and planning for clients across Tamil Nadu. We design buildings around
+      how people actually use them, detail them to be built and make them to last.
     </p>
   </FadeIn>
 );
@@ -35,7 +35,7 @@ export default function Home() {
   const rotateY = useTransform(sx, (v) => v * 2);
 
   const INTRO =
-    "A Tamil Nadu architecture practice since 1984 — residences, hospitals, institutions, and interiors shaped by climate, context, and everyday life.";
+    "A Tamil Nadu architecture practice since 1984: residences, hospitals, institutions and interiors shaped by climate, context and everyday life.";
 
   return (
     <div
@@ -51,7 +51,7 @@ export default function Home() {
       <div className="hidden lg:block absolute inset-0 [perspective:1400px]">
         <motion.img
           src={asset("home-hero.jpg")}
-          alt="Illustration of a PGSA designed building with vertical fins and rooftop gardens"
+          alt="Illustration of a PGSA-designed building with vertical fins and rooftop gardens"
           data-testid="home-hero-image"
           style={{ x, y, rotateY }}
           initial={{ opacity: 0, scale: 1.04 }}
@@ -90,7 +90,7 @@ export default function Home() {
 
       <div className="lg:hidden pt-10">
         <div className="px-6 sm:px-10">
-          <h1 className="f-bodoni text-5xl sm:text-6xl leading-[1.02]">
+          <h1 className="f-bodoni text-[min(42px,11.4vw)] sm:text-6xl leading-[1.05]">
             <SplitLines lines={["Architecture that", "endures."]} delay={0.2} />
           </h1>
           <FadeIn delay={0.6} className="mt-5 text-sm leading-relaxed text-[var(--muted)] max-w-md">

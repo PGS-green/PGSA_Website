@@ -85,7 +85,9 @@ body {
 .field {
   width: 100%;
   padding: 0.7rem 0;
-  font-size: 0.95rem;
+  /* 16px or more: iOS zooms the page when a smaller field is focused. */
+  font-size: 1rem;
+  border-radius: 0;
   background: transparent;
   border: 0;
   border-bottom: 1px solid #bdbdbd;

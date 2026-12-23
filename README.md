@@ -20,37 +20,36 @@ npm run build   # dist/
 | Path | Page |
 | --- | --- |
 | `/` | Home — intro sequence (logo → founder quote) then the one-screen hero |
-| `/about` | About us, marquee, services, testimonials, newsletter |
+| `/about` | About us, marquee, services, newsletter |
 | `/people` | Founder (Ar. P.G. Sivakumar) |
 | `/people/key-people` | Ar P.S. Ganesh, Ar Varshini Thondaiman |
-| `/team` | Trichy studio — 21 portraits with names and roles |
+| `/team` | Chennai (7) and Trichy (21) teams, shown separately |
 | `/press` | Press list + newsletter |
-| `/our-works` | Project grid with lightbox + marquee |
+| `/our-works` | Project grid with descriptions; each opens a gallery with project details |
 | `/contact` | Office maps, contact details, enquiry form |
 | `/start-a-project` | Project brief form |
-| `/admin` | Lead inbox (password posted as `X-Admin-Key`) |
 
 The intro plays only on a fresh load of `/`.
 
-## Backend
+## Enquiries
 
-The forms POST to `/leads`, `/newsletter` and read `/admin/leads`, `/admin/subscribers`.
-The base URL comes from `VITE_API_BASE` and falls back to the Emergent preview API — see
-`.env.example`. Point it at the real backend before going live.
+Every form posts to `/api/leads` (`api/leads.js`, a Vercel function), which emails the
+enquiry to `admin@pgsgreen.in` through [Resend](https://resend.com). It needs
+`RESEND_API_KEY` and `LEADS_FROM`; see `.env.example`. Until both are set, the forms tell the
+visitor the enquiry was not sent and offer a pre-filled email and the studio phone number.
 
-## Content still to fill in
+The former backends (the Emergent preview API and the Supabase project) no longer respond, so
+the old `/admin` lead inbox has been removed.
 
-`src/data.js` holds every placeholder the original carries in square brackets: phone,
-WhatsApp, email, office addresses, office hours, client testimonials and the third press
-entry.
+## Content
 
-## Team portraits
+All content is in `src/data.js`. Contact details come from `CONTACTS.pdf`; project facts from
+the text files in the practice's December 2026 archive. Do not add facts the practice has not
+supplied.
 
-`/team` uses the practice's own black-and-white portrait set (`PGSA/WEBSITE_BW/TRICHY/`,
-1000x1334 originals), resized to 640px and stored in `public/assets/team/`. Names, "Ar."
-and "Er." prefixes and roles come from `pgsa-web/src/content/team.ts`.
+- Projects: `public/assets/works/<id>/cover.jpg` plus `1.jpg` to `<images>.jpg`.
+- Team: `public/assets/team/` (Trichy) and `public/assets/team/chennai/`.
 
-Twenty-one members, all Trichy. Number 12 is missing from the archive. Ar. P.G. Sivakumar
-(01) is left out of the grid because he has his own page at `/people`. The Chennai and
-branch-office staff have no usable photographs — only 100x100 thumbnails under
-`PGSA-WEBSITE/images/100/`. Ar. Varshini Thondaiman has no headshot at all.
+## Tests
+
+`npm test` covers the enquiry function, leftover placeholders and missing images.
