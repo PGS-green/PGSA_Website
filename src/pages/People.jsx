@@ -1,11 +1,11 @@
-import { Navigate, NavLink, useParams } from "react-router-dom";
+import { Link, Navigate, NavLink, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { asset, FOUNDER } from "../data";
 import { Page } from "../components/Layout";
 import { FadeIn, SplitLines } from "../components/motion";
 
 const Tabs = () => (
-  <div className="flex lg:flex-col gap-2 lg:items-start">
+  <div className="flex flex-wrap lg:flex-col gap-2 lg:items-start">
     {[
       ["Founder", "/people"],
       ["Key People", "/people/key-people"],
@@ -16,22 +16,29 @@ const Tabs = () => (
         end
         data-testid={`people-tab-${label.toLowerCase().replace(" ", "-")}`}
         className={({ isActive }) =>
-          "f-cafe uppercase text-[11px] tracking-[0.08em] px-4 min-h-[44px] lg:min-h-0 lg:py-[6px] inline-flex items-center rounded-[3px] shadow-[2px_2px_3px_rgba(0,0,0,.3)] transition-colors duration-300 " +
+          "f-cafe uppercase text-[11px] tracking-[0.08em] px-3 sm:px-4 whitespace-nowrap min-h-[44px] lg:min-h-0 lg:py-[6px] inline-flex items-center rounded-[3px] shadow-[2px_2px_3px_rgba(0,0,0,.3)] transition-colors duration-300 " +
           (isActive ? "bg-[var(--pill-active)] text-white" : "bg-black text-white hover:bg-[#2b2b2b]")
         }
       >
         {label}
       </NavLink>
     ))}
+    <Link
+      to="/careers"
+      data-testid="people-careers"
+      className="f-cafe uppercase text-[11px] tracking-[0.08em] px-3 sm:px-4 whitespace-nowrap min-h-[44px] lg:min-h-0 lg:py-[6px] inline-flex items-center rounded-[3px] shadow-[2px_2px_3px_rgba(0,0,0,.3)] transition-colors duration-300 bg-black text-white hover:bg-[#2b2b2b]"
+    >
+      Careers
+    </Link>
   </div>
 );
 
 const Founder = () => (
   <div
     data-testid="founder-section"
-    className="lg:grid lg:grid-cols-[47%_1fr] lg:min-h-[calc(100vh-90px)]"
+    className="lg:grid lg:grid-cols-[47%_1fr] lg:min-h-[calc(100vh-76px)]"
   >
-    <div className="relative lg:-mt-[90px] overflow-hidden h-[420px] sm:h-[560px] lg:h-auto bg-black">
+    <div className="relative overflow-hidden h-[420px] sm:h-[560px] lg:h-auto bg-black">
       <motion.img
         src={asset("founder.jpg")}
         alt={`${FOUNDER.name}, ${FOUNDER.title}`}
@@ -76,9 +83,9 @@ const Founder = () => (
 );
 
 const Person = ({ img, name, quals, role, paras, delay }) => (
-  <div className="grid md:grid-cols-[230px_1fr] gap-6 md:gap-8 items-start">
-    <FadeIn delay={delay} className="bg-[#eaeaea] p-3 shadow-[6px_6px_10px_rgba(0,0,0,.25)] w-[230px]">
-      <img src={asset(img)} alt={name} className="w-full aspect-[4/3.6] object-cover grayscale" />
+  <div className="grid md:grid-cols-[280px_1fr] gap-6 md:gap-8 items-start">
+    <FadeIn delay={delay} className="bg-[#eaeaea] p-3 shadow-[6px_6px_10px_rgba(0,0,0,.25)] w-[280px] max-w-full">
+      <img src={asset(img)} alt={name} className="w-full aspect-square object-cover grayscale" />
     </FadeIn>
     <FadeIn delay={delay + 0.15}>
       <h2 className="text-lg">
@@ -99,7 +106,7 @@ const KeyPeople = () => (
     data-testid="key-people-section"
     className="px-6 sm:px-10 lg:px-12 pb-20 lg:grid lg:grid-cols-[150px_1fr] gap-10"
   >
-    <div className="lg:pt-2">
+    <div className="pt-4 lg:pt-2">
       <Tabs />
     </div>
     <div className="space-y-14 mt-10 lg:mt-0 max-w-[1050px]">
@@ -137,7 +144,7 @@ export default function People() {
   if (sub && sub !== "key-people") return <Navigate to="/people" replace />;
   const isFounder = !sub;
   return (
-    <Page testId="people-page" lightLogo={isFounder}>
+    <Page testId="people-page">
       {isFounder ? <Founder /> : <KeyPeople />}
     </Page>
   );

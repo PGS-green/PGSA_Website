@@ -199,6 +199,27 @@ export const WORKS = [
   },
 ];
 
+/* Homepage image rows: [file in assets/home, width at 560px high, description].
+   Files are grayscale, watermarked and kept at their original proportions. */
+export const HOME_ROWS = [
+  [
+    ["madhavan-apartments-1.jpg", 840, "Madhavan Apartments, Trichy"],
+    ["hotel-thambura-1.jpg", 1022, "Hotel Thambura, Trichy"],
+    ["sringeri-hospital-3.jpg", 996, "Sringeri Sharada Equitas Cancer Speciality Hospital, Chennai"],
+    ["hotel-sai-karthik-2.jpg", 793, "Hotel Sai Karthik, Trichy"],
+    ["madhavan-apartments-3.jpg", 840, "Brickwork detail, Madhavan Apartments"],
+    ["hotel-akshayam-4.jpg", 996, "Dining interior, Hotel Akshayam, Kumbakonam"],
+  ],
+  [
+    ["hotel-sai-karthik-1.jpg", 793, "Entrance, Hotel Sai Karthik"],
+    ["madhavan-apartments-2.jpg", 840, "Brick facade, Madhavan Apartments"],
+    ["manivannan-hall-1.jpg", 793, "Manivannan Marriage Hall, Pudukkottai"],
+    ["hotel-thambura-2.jpg", 1022, "Forecourt, Hotel Thambura"],
+    ["sringeri-hospital-4.jpg", 396, "Courtyard, Sringeri Sharada Equitas hospital"],
+    ["madhavan-apartments-6.jpg", 840, "Madhavan Apartments at night"],
+  ],
+];
+
 export const PRESS = [
   {
     y: "2015",

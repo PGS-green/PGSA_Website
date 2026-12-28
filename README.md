@@ -23,6 +23,7 @@ npm run build   # dist/
 | `/about` | About us, marquee, services, newsletter |
 | `/people` | Founder (Ar. P.G. Sivakumar) |
 | `/people/key-people` | Ar P.S. Ganesh, Ar Varshini Thondaiman |
+| `/careers` | Join Our Team, current openings, Apply Now (email) |
 | `/team` | Chennai (7) and Trichy (21) teams, shown separately |
 | `/press` | Press list + newsletter |
 | `/our-works` | Project grid with descriptions; each opens a gallery with project details |
@@ -44,6 +45,29 @@ supplied.
 
 - Projects: `public/assets/works/<id>/cover.jpg` plus `1.jpg` to `<images>.jpg`.
 - Team: `public/assets/team/` (Trichy) and `public/assets/team/chennai/`.
+
+### Vacancies
+
+Edit `src/content/vacancies.json`, which can be done on GitHub in the browser. The site
+redeploys after the file is saved. Set `status` to `closed` to hide a vacancy.
+
+```json
+[
+  {
+    "status": "open",
+    "position": "Junior Architect",
+    "location": "Trichy",
+    "type": "Full time",
+    "description": "One or two sentences about the role.",
+    "eligibility": ["B.Arch.", "0 to 2 years of experience"]
+  }
+]
+```
+
+### Images
+
+Publish only web-size, watermarked files (1280px or smaller). Never commit original
+photographs or drawings: everything in this repository should be treated as public.
 
 ## Tests
 

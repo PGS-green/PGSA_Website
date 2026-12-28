@@ -1,11 +1,13 @@
 import { useCallback, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowUpRight, Menu, Phone } from "lucide-react";
-import { asset, EMAIL, MAIN_PHONE, NAV, OFFICES } from "../data";
+import { asset, EMAIL, NAV, OFFICES } from "../data";
+import { scrollToTop } from "../lib/scroll";
 import MobileMenu from "./MobileMenu";
 
 const slug = (s) => s.toLowerCase().replace(/\s+/g, "-");
-const isActive = (to, path) => (to === "/" ? path === "/" : path.startsWith(to));
+const isActive = (to, path) =>
+  to === "/" ? path === "/" : path.startsWith(to) || (to === "/people" && path === "/careers");
 
 const NavPill = ({ item, path }) => {
   const active = isActive(item.to, path);
@@ -23,31 +25,26 @@ const NavPill = ({ item, path }) => {
   );
 };
 
-export const Logo = ({ light }) => (
+export const Logo = () => (
   <Link to="/" data-testid="header-logo-link" className="flex items-center min-h-[44px] shrink-0">
     <img
-      src={asset(light ? "logo-light.png" : "logo-dark.png")}
+      src={asset("logo-dark.png")}
       alt="PGSA — P. G. Sivakumaar & Associates"
       className="h-9 sm:h-11 lg:h-[52px] w-auto"
     />
   </Link>
 );
 
-export const Header = ({ lightLogo }) => {
+export const Header = ({ bg = "bg-white" }) => {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
 
   return (
-    <header className="relative z-40 flex items-start justify-between px-5 sm:px-8 lg:px-10 pt-5 lg:pt-6">
-      <span className="hidden lg:block">
-        <Logo light={lightLogo} />
-      </span>
-      <span className="lg:hidden">
-        <Logo />
-      </span>
+    <header className={`sticky top-0 z-40 flex items-center justify-between h-[68px] lg:h-[76px] px-5 sm:px-8 lg:px-10 ${bg}`}>
+      <Logo />
 
-      <nav data-testid="main-nav" className="hidden lg:flex gap-[6px] pt-1">
+      <nav data-testid="main-nav" className="hidden lg:flex gap-[6px]">
         {NAV.map((item) => (
           <NavPill key={item.to} item={item} path={pathname} />
         ))}
@@ -81,9 +78,9 @@ export const CTAs = ({ dark = true, className = "" }) => (
       Start a Project
       <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:rotate-45" />
     </Link>
-    <a
-      href={`tel:${MAIN_PHONE.tel}`}
-      aria-label={`Call the studio on ${MAIN_PHONE.label}`}
+    <Link
+      to="/contact"
+      onClick={scrollToTop}
       data-testid="cta-call"
       className={
         "inline-flex items-center gap-2 f-cafe uppercase tracking-[0.14em] text-xs px-6 py-3.5 rounded-full border transition-[background-color,color] duration-300 " +
@@ -93,7 +90,7 @@ export const CTAs = ({ dark = true, className = "" }) => (
       }
     >
       <Phone size={14} /> Call the Studio
-    </a>
+    </Link>
   </div>
 );
 
@@ -139,9 +136,9 @@ export const Footer = () => (
   </footer>
 );
 
-export const Page = ({ children, lightLogo, bg = "bg-white", footer = true, testId }) => (
+export const Page = ({ children, bg = "bg-white", footer = true, testId }) => (
   <div data-testid={testId} className={`min-h-screen ${bg}`}>
-    <Header lightLogo={lightLogo} />
+    <Header bg={bg} />
     <main>{children}</main>
     {footer && <Footer />}
   </div>

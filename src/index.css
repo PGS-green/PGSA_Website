@@ -57,6 +57,22 @@ body {
   animation: marquee 60s linear infinite;
 }
 
+img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.image-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 110s linear infinite;
+}
+
+.image-track.to-right {
+  animation-direction: reverse;
+}
+
 @keyframes marquee {
   0% {
     transform: translateX(0);
@@ -105,6 +121,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
+  .image-track,
   .blink {
     animation: none;
   }

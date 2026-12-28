@@ -8,7 +8,7 @@ import { LeadForm, Newsletter } from "../components/forms";
 const Card = ({ title, children, testId }) => (
   <div
     data-testid={testId}
-    className="border border-[#1f3864] shadow-[3px_3px_6px_rgba(0,0,0,.15)] bg-white min-h-[230px] flex flex-col"
+    className="border border-[#1f3864] shadow-[3px_3px_6px_rgba(0,0,0,.15)] bg-white flex flex-col"
   >
     <p className="f-cafe tracking-[0.12em] sm:tracking-[0.25em] text-lg px-6 pt-6">{title}</p>
     <div className="px-6 pb-6 pt-3 flex-1 flex flex-col">{children}</div>
@@ -49,20 +49,20 @@ const OfficeCard = ({ id, title, role, address, map }) => (
 export default function Contact() {
   return (
     <Page testId="contact-page">
-      <section className="px-6 sm:px-10 lg:px-10 pb-16">
-        <FadeIn as="h1" delay={0.1} className="f-cafe tracking-[0.3em] text-2xl mt-4 lg:pl-4">
+      <section className="px-6 sm:px-10 lg:px-16 pt-4 pb-14">
+        <FadeIn as="h1" delay={0.1} className="f-cafe tracking-[0.3em] text-2xl">
           Contact Us
         </FadeIn>
 
-        <div className="mt-10 grid lg:grid-cols-[110px_1fr_1fr] gap-6 lg:gap-x-12 lg:gap-y-6 items-start max-w-[1200px]">
-          <MapPinned className="hidden lg:block mt-6" size={84} strokeWidth={1.2} color="#3a3a3a" />
+        <div className="mt-6 grid lg:grid-cols-[64px_1fr_1fr] gap-6 lg:gap-x-10 lg:gap-y-8 items-start">
+          <MapPinned className="hidden lg:block mt-4" size={60} strokeWidth={1.2} color="#3a3a3a" />
           {OFFICES.map((o, i) => (
             <Reveal key={o.id} delay={0.1 * i} className="h-full [&>div]:h-full">
               <OfficeCard {...o} />
             </Reveal>
           ))}
 
-          <IdCard className="hidden lg:block mt-6" size={84} strokeWidth={1.2} color="#3a3a3a" />
+          <IdCard className="hidden lg:block mt-4" size={60} strokeWidth={1.2} color="#3a3a3a" />
           <Reveal delay={0.15}>
             <Card title="Contact Details" testId="contact-details">
               {OFFICES.map((o) => (
@@ -93,7 +93,7 @@ export default function Contact() {
           </Reveal>
         </div>
 
-        <div className="mt-20 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-10">
+        <div className="mt-12 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-10">
           <Newsletter />
           <Link
             to="/"

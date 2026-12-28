@@ -153,7 +153,7 @@ export default function Works() {
                 <img
                   src={asset(`works/${w.id}/cover.jpg`)}
                   alt=""
-                  className="w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.06]"
+                  className="w-full h-full object-cover grayscale transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-focus-visible:grayscale-0 group-hover:scale-[1.04]"
                 />
               </span>
               <span className="block mt-4 f-bodoni text-2xl leading-tight">{w.t}</span>

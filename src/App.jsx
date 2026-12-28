@@ -12,7 +12,9 @@ import Team from "./pages/Team";
 import Press from "./pages/Press";
 import Works from "./pages/Works";
 import Contact from "./pages/Contact";
+import Careers from "./pages/Careers";
 import StartProject from "./pages/StartProject";
+import { protectImages } from "./lib/protect";
 import { scrollToTop, setLenis } from "./lib/scroll";
 
 const AnimatedRoutes = () => {
@@ -34,6 +36,7 @@ const AnimatedRoutes = () => {
         <Route path="/about" element={<About />} />
         <Route path="/people" element={<People />} />
         <Route path="/people/:sub" element={<People />} />
+        <Route path="/careers" element={<Careers />} />
         <Route path="/team" element={<Team />} />
         <Route path="/press" element={<Press />} />
         <Route path="/our-works" element={<Works />} />
@@ -48,6 +51,8 @@ const AnimatedRoutes = () => {
 export default function App() {
   const [introDone, setIntroDone] = useState(() => window.location.pathname !== "/");
   const finish = useCallback(() => setIntroDone(true), []);
+
+  useEffect(protectImages, []);
 
   useEffect(() => {
     let raf;
