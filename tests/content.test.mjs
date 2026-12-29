@@ -40,3 +40,9 @@ test("published project images stay web-sized", () => {
   for (const f of readdirSync(dir, { recursive: true }).filter((f) => /^(works|home)\/.*\.jpg$/.test(f)))
     assert.ok(readFileSync(new URL(f, dir)).length < 500_000, `${f} is too large to publish`);
 });
+
+test("every browser icon the page links to exists", () => {
+  const icons = [...read("index.html").matchAll(/<link rel="(?:icon|apple-touch-icon)"[^>]*href="\/([^"]+)"/g)];
+  assert.ok(icons.length >= 3);
+  for (const [, file] of icons) assert.ok(existsSync(new URL(`public/${file}`, root)), `${file} is missing`);
+});
