@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { motion, MotionConfig } from "framer-motion";
 import { Toaster } from "sonner";
@@ -16,6 +16,9 @@ import Careers from "./pages/Careers";
 import StartProject from "./pages/StartProject";
 import { protectImages } from "./lib/protect";
 import { scrollToTop, setLenis } from "./lib/scroll";
+
+// Kept out of the public bundle: visitors never download the admin code.
+const Admin = lazy(() => import("./admin/Admin"));
 
 const AnimatedRoutes = () => {
   const location = useLocation();
@@ -42,6 +45,14 @@ const AnimatedRoutes = () => {
         <Route path="/our-works" element={<Works />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/start-a-project" element={<StartProject />} />
+        <Route
+          path="/admin"
+          element={
+            <Suspense fallback={null}>
+              <Admin />
+            </Suspense>
+          }
+        />
         <Route path="*" element={<Home />} />
       </Routes>
     </motion.div>

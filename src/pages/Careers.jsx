@@ -1,8 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { EMAIL } from "../data";
-import vacancies from "../content/vacancies.json";
 import { Page } from "../components/Layout";
 import { FadeIn, SplitLines } from "../components/motion";
+import { loadVacancies, useContent } from "../lib/content";
 
 const applyLink = (position) => {
   const body = [
@@ -52,7 +52,7 @@ const Vacancy = ({ position, location, type, description, eligibility = [] }) =>
 );
 
 export default function Careers() {
-  const open = vacancies.filter((v) => v.status === "open");
+  const { data: open, failed } = useContent(loadVacancies);
 
   return (
     <Page testId="careers-page">
@@ -67,15 +67,19 @@ export default function Careers() {
 
         <FadeIn delay={0.5} className="mt-12">
           <h2 className="f-bodoni text-3xl lg:text-4xl pb-5 border-b border-black">Current Openings</h2>
-          {open.length > 0 ? (
+          {open?.length > 0 ? (
             <ul data-testid="vacancies">
               {open.map((v) => (
-                <Vacancy key={`${v.position}-${v.location}`} {...v} />
+                <Vacancy key={v.id} {...v} />
               ))}
             </ul>
           ) : (
-            <p data-testid="no-vacancies" className="py-8 text-[15px] border-b border-black/20">
-              There are no openings at the moment.
+            <p data-testid="no-vacancies" role="status" className="py-8 text-[15px] border-b border-black/20">
+              {!open
+                ? "Loading openings…"
+                : failed
+                  ? "We could not load the current openings. Please try again, or email us to ask."
+                  : "There are no openings at the moment."}
             </p>
           )}
         </FadeIn>
@@ -90,7 +94,7 @@ export default function Careers() {
             . Apply Now opens your email app with the message started. Please attach both files before
             you send it.
           </p>
-          {open.length === 0 && (
+          {open?.length === 0 && (
             <>
               <p className="mt-3 mb-5 text-[15px] leading-relaxed">
                 You can still send us your details for future openings.

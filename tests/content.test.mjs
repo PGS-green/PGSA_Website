@@ -14,7 +14,6 @@ test("no square-bracket placeholders remain in the copy", () => {
 test("every project image and team portrait exists", () => {
   const has = (p) => assert.ok(existsSync(new URL(`public/assets/${p}`, root)), p);
   for (const w of WORKS) {
-    has(`works/${w.id}/cover.jpg`);
     for (let i = 1; i <= w.images; i += 1) has(`works/${w.id}/${i}.jpg`);
   }
   for (const row of HOME_ROWS) for (const [file] of row) has(`home/${file}`);
@@ -23,16 +22,6 @@ test("every project image and team portrait exists", () => {
 
 test("the team is split by office", () => {
   assert.deepEqual(TEAMS.map((t) => [t.office, t.members.length]), [["Chennai", 7], ["Trichy", 21]]);
-});
-
-test("vacancies are complete, so a typing slip fails the build instead of the page", () => {
-  const vacancies = JSON.parse(read("src/content/vacancies.json"));
-  assert.ok(Array.isArray(vacancies));
-  for (const v of vacancies) {
-    for (const key of ["position", "location"]) assert.ok(v[key]?.trim(), `${key} is missing`);
-    assert.ok(["open", "closed"].includes(v.status), `${v.position}: status must be "open" or "closed"`);
-    assert.ok(Array.isArray(v.eligibility), `${v.position}: eligibility must be a list`);
-  }
 });
 
 test("published project images stay web-sized", () => {

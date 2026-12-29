@@ -2,19 +2,20 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { asset, EASE, WORKS } from "../data";
+import { EASE } from "../data";
 import { Page } from "../components/Layout";
 import { Marquee, SplitLines } from "../components/motion";
+import { loadProjects, useContent } from "../lib/content";
 import { lockScroll } from "../lib/scroll";
 
 const ProjectViewer = ({ work, onClose }) => {
   const [shot, setShot] = useState(0);
   const panel = useRef(null);
   const closeBtn = useRef(null);
-  const many = work.images > 1;
+  const many = work.images.length > 1;
   const step = useCallback(
-    (by) => setShot((s) => (s + by + work.images) % work.images),
-    [work.images]
+    (by) => setShot((s) => (s + by + work.images.length) % work.images.length),
+    [work.images.length]
   );
 
   useEffect(() => {
@@ -78,8 +79,8 @@ const ProjectViewer = ({ work, onClose }) => {
             <AnimatePresence initial={false}>
               <motion.img
                 key={shot}
-                src={asset(`works/${work.id}/${shot + 1}.jpg`)}
-                alt={`${work.t}, view ${shot + 1} of ${work.images}`}
+                src={work.images[shot]}
+                alt={`${work.name}, view ${shot + 1} of ${work.images.length}`}
                 className="absolute inset-0 w-full h-full object-contain"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -94,7 +95,7 @@ const ProjectViewer = ({ work, onClose }) => {
                 <ChevronLeft size={18} />
               </button>
               <span data-testid="lightbox-count" aria-live="polite" className="f-cafe text-sm text-zinc-400 tabular-nums">
-                {shot + 1} / {work.images}
+                {shot + 1} / {work.images.length}
               </span>
               <button type="button" data-testid="lightbox-next" aria-label="Next image" onClick={() => step(1)} className={arrow}>
                 <ChevronRight size={18} />
@@ -105,9 +106,9 @@ const ProjectViewer = ({ work, onClose }) => {
 
         <div>
           <h2 id="project-title" className="f-bodoni text-3xl lg:text-4xl leading-tight">
-            {work.t}
+            {work.name}
           </h2>
-          <p className="mt-4 text-[15px] leading-relaxed text-zinc-300">{work.d}</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-zinc-300">{work.description}</p>
           <dl className="mt-6 border-t border-white/20 text-sm">
             {work.facts.map(([label, value]) => (
               <div key={label} className="grid grid-cols-[110px_1fr] gap-4 py-3 border-b border-white/20">
@@ -116,7 +117,7 @@ const ProjectViewer = ({ work, onClose }) => {
               </div>
             ))}
           </dl>
-          {work.render && <p className="mt-4 text-xs text-zinc-400">Images are design renders.</p>}
+          {work.is_render && <p className="mt-4 text-xs text-zinc-400">Images are design renders.</p>}
         </div>
       </div>
     </motion.div>
@@ -124,6 +125,7 @@ const ProjectViewer = ({ work, onClose }) => {
 };
 
 export default function Works() {
+  const { data: works } = useContent(loadProjects);
   const [open, setOpen] = useState(null);
   const close = useCallback(() => setOpen(null), []);
 
@@ -137,7 +139,7 @@ export default function Works() {
           data-testid="works-grid"
           className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12"
         >
-          {WORKS.map((w, i) => (
+          {works?.map((w, i) => (
             <motion.button
               key={w.id}
               type="button"
@@ -147,27 +149,37 @@ export default function Works() {
               className="group text-left flex flex-col justify-start"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.15 + 0.1 * i, ease: EASE }}
+              transition={{ duration: 0.9, delay: Math.min(0.15 + 0.1 * i, 0.8), ease: EASE }}
             >
               <span className="block w-full overflow-hidden aspect-[3/2] bg-[#eee]">
                 <img
-                  src={asset(`works/${w.id}/cover.jpg`)}
+                  src={w.images[0]}
                   alt=""
                   className="w-full h-full object-cover grayscale transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-focus-visible:grayscale-0 group-hover:scale-[1.04]"
                 />
               </span>
-              <span className="block mt-4 f-bodoni text-2xl leading-tight">{w.t}</span>
+              <span className="block mt-4 f-bodoni text-2xl leading-tight">{w.name}</span>
               <span className="block mt-1 f-cafe text-sm text-[var(--muted)]">
-                {w.c} &middot; {w.k}
+                {[w.city, w.category].filter(Boolean).join(" · ")}
               </span>
-              <span className="block mt-2 text-[15px] leading-relaxed text-[var(--muted)]">{w.d}</span>
+              <span className="block mt-2 text-[15px] leading-relaxed text-[var(--muted)]">{w.description}</span>
               <span className="block mt-3 text-sm underline underline-offset-4">View project</span>
             </motion.button>
           ))}
         </div>
+        {!works && (
+          <p role="status" className="min-h-[50vh] text-[15px] text-[var(--muted)]">
+            Loading projects…
+          </p>
+        )}
       </section>
 
-      <Marquee testId="works-marquee" items={WORKS.map((w) => `${w.t}, ${w.c}`)} />
+      {works?.length > 0 && (
+        <Marquee
+          testId="works-marquee"
+          items={works.map((w) => [w.name, w.city].filter(Boolean).join(", "))}
+        />
+      )}
 
       <div className="h-16" />
 
